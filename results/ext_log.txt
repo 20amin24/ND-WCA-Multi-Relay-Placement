@@ -1,0 +1,50 @@
+K=4 layout=0 [247s]  means: ND-WCA=0.4574 ND-WCA(b=1)=0.4599 WCA=0.4575 PSO=0.4572 GWO=0.4488 WOA=0.4440 HHO=0.4463 DE=0.4681 CMA-ES=0.4360 RandomSearch=0.4501
+K=4 layout=1 [248s]  means: ND-WCA=0.4693 ND-WCA(b=1)=0.4684 WCA=0.4699 PSO=0.4793 GWO=0.4603 WOA=0.4619 HHO=0.4613 DE=0.4644 CMA-ES=0.4589 RandomSearch=0.4657
+K=4 layout=2 [253s]  means: ND-WCA=0.6366 ND-WCA(b=1)=0.6366 WCA=0.6373 PSO=0.6374 GWO=0.6331 WOA=0.6229 HHO=0.6271 DE=0.6381 CMA-ES=0.6214 RandomSearch=0.6301
+K=4 layout=3 [248s]  means: ND-WCA=0.5212 ND-WCA(b=1)=0.5193 WCA=0.5199 PSO=0.5198 GWO=0.5083 WOA=0.5051 HHO=0.5088 DE=0.5231 CMA-ES=0.4899 RandomSearch=0.5152
+K=4 layout=4 [249s]  means: ND-WCA=0.4391 ND-WCA(b=1)=0.4410 WCA=0.4376 PSO=0.4439 GWO=0.4032 WOA=0.4031 HHO=0.4048 DE=0.4323 CMA-ES=0.3987 RandomSearch=0.4136
+K=4 layout=5 [248s]  means: ND-WCA=0.4888 ND-WCA(b=1)=0.4922 WCA=0.4932 PSO=0.5062 GWO=0.4561 WOA=0.4632 HHO=0.4753 DE=0.5045 CMA-ES=0.4376 RandomSearch=0.4840
+K=6 layout=0 [249s]  means: ND-WCA=0.4700 ND-WCA(b=1)=0.4683 WCA=0.4692 PSO=0.4757 GWO=0.4535 WOA=0.4476 HHO=0.4560 DE=0.4811 CMA-ES=0.4380 RandomSearch=0.4590
+K=6 layout=1 [258s]  means: ND-WCA=0.4799 ND-WCA(b=1)=0.4765 WCA=0.4761 PSO=0.4948 GWO=0.4608 WOA=0.4635 HHO=0.4621 DE=0.4908 CMA-ES=0.4594 RandomSearch=0.4725
+K=6 layout=2 [259s]  means: ND-WCA=0.6375 ND-WCA(b=1)=0.6377 WCA=0.6378 PSO=0.6383 GWO=0.6357 WOA=0.6208 HHO=0.6297 DE=0.6388 CMA-ES=0.6260 RandomSearch=0.6331
+K=6 layout=3 [256s]  means: ND-WCA=0.5358 ND-WCA(b=1)=0.5361 WCA=0.5367 PSO=0.5549 GWO=0.5142 WOA=0.5156 HHO=0.5192 DE=0.5489 CMA-ES=0.5018 RandomSearch=0.5228
+K=6 layout=4 [259s]  means: ND-WCA=0.4477 ND-WCA(b=1)=0.4493 WCA=0.4475 PSO=0.4569 GWO=0.4098 WOA=0.4145 HHO=0.4131 DE=0.4570 CMA-ES=0.4023 RandomSearch=0.4224
+K=6 layout=5 [248s]  means: ND-WCA=0.4973 ND-WCA(b=1)=0.4973 WCA=0.5000 PSO=0.5156 GWO=0.4618 WOA=0.4716 HHO=0.4773 DE=0.5046 CMA-ES=0.4448 RandomSearch=0.4871
+
+Friedman chi2=1093.72, p=1.05e-229
+   Algorithm  AvgRank
+          DE 2.472222
+         PSO 2.755556
+         WCA 3.716667
+      ND-WCA 3.758333
+ ND-WCA(b=1) 3.808333
+RandomSearch 6.150000
+         HHO 7.327778
+         GWO 7.516667
+         WOA 8.044444
+      CMA-ES 9.450000
+
+Win/tie/loss of ND-WCA (per config, Holm):
+Result         +   =  -
+Versus                 
+ND-WCA(b=1)    0  12  0
+WCA            0  12  0
+PSO            0   7  5
+GWO           11   1  0
+WOA           12   0  0
+HHO           11   1  0
+DE             0   7  5
+CMA-ES        12   0  0
+RandomSearch   8   4  0
+
+Config-level paired Wilcoxon:
+      Versus  nConfigs  ND_WCA_better        p   p_holm
+ ND-WCA(b=1)        12              5 0.733398 1.000000
+         WCA        12              5 0.909668 1.000000
+         PSO        12              2 0.004883 0.019531
+         GWO        12             12 0.000488 0.004395
+         WOA        12             12 0.000488 0.004395
+         HHO        12             12 0.000488 0.004395
+          DE        12              2 0.016113 0.048340
+      CMA-ES        12             12 0.000488 0.004395
+RandomSearch        12             12 0.000488 0.004395

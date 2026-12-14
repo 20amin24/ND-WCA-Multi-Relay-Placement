@@ -1,0 +1,10 @@
+Versus,+,=,-
+ND-WCA(b=1),0,12,0
+WCA,0,12,0
+PSO,0,7,5
+GWO,11,1,0
+WOA,12,0,0
+HHO,11,1,0
+DE,0,7,5
+CMA-ES,12,0,0
+RandomSearch,8,4,0
