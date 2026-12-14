@@ -1,85 +1,96 @@
 # ND-WCA Multi-Relay Placement
 
-Research code and experimental materials for studying metaheuristic methods on a two-hop wireless relay-placement problem, with particular attention to the Water Cycle Algorithm (WCA) and its nonlinear-threshold variant (ND-WCA).
+This repository contains the source code, experimental data, result tables, and figures associated with the study of metaheuristic algorithms for a two-hop wireless multi-relay placement problem, with particular attention to the Water Cycle Algorithm (WCA) and its nonlinear-threshold variant (ND-WCA).
 
-> **Repository status:** The repository structure and documentation are being prepared. The source-code, manuscript, and result files must be present in their respective folders before this repository can be considered a complete reproducibility package. The folder descriptions below document the intended organization; they do not imply that every listed file is currently available.
-
-## Project organization
+## Repository contents
 
 ```text
 .
-├── code/
-│   ├── hho_relay.py
-│   ├── relay_all.py
-│   ├── relay_multi.py
-│   ├── relay_multi2.py
-│   ├── relay_v2.py
-│   ├── report_v2.py
-│   ├── make_figs.py
-│   ├── make_figs_v2.py
-│   └── make_diagrams_v2.py
-├── paper/
-│   ├── ND-WCA_relay_paper.docx
-│   ├── ND-WCA_multi-relay_revised.docx
-│   └── ND-WCA_multi-relay_revised.pdf
-├── results/
-├── results_v2/
-│   └── figs/
-├── figures/
+├── code/          # Python source code and experiment/reporting scripts
+├── paper/         # Manuscript files supplied with the project
+├── results/       # Results from the initial (version 1) experiments
+├── results_v2/    # Raw runs, summaries, statistical tests, and revised-study figures
+├── figures/       # Figures from the initial study
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
-## Study versions
+The revised manuscript is available in `paper/ND-WCA_multi-relay_revised.docx` and `paper/ND-WCA_multi-relay_revised.pdf`. The earlier manuscript file is retained for reference and should not be confused with the revised version.
 
-### Version 1 — initial experiments
+## Revised study (version 2)
 
-The initial package contains scripts for the single-relay and early multi-relay experiments, together with their result tables, logs, and figures. These files are retained as an earlier experimental version and should not be confused with the revised study.
+The version-2 experiment runner is `code/relay_v2.py`. Its source defines 20 test scenarios (10 layouts for each of K = 4 and K = 6), 10 independent runs per algorithm and scenario, a population size of 30, and a budget of 10,000 function evaluations per run. The runner appends completed runs to JSON Lines files so that experiments can be resumed.
 
-### Version 2 — revised multi-relay study
+The tuning stage uses separate tuning scenarios and is distinct from the 20 test scenarios. The main-stage parameter is read from `results_v2/dstar.txt`; the value currently stored in that file is `10`. Confirm that this value and all reported settings agree with the final manuscript before reproducing or submitting the study.
 
-The revised study uses a set of 20 test scenarios and a 10,000-function-evaluation budget with 10 independent runs per configuration, as described in the revised manuscript. It includes the resumable experiment runner, reporting and plotting utilities, raw run records, summary tables, statistical comparisons, and figures.
+## Requirements
 
-The exact experimental settings, parameter values, scenario definitions, and statistical procedures should be taken from the revised manuscript and the corresponding version-2 source files. Do not infer them from the version-1 files.
-
-## Software requirements
-
-- Python 3.12 (the version stated in the project notes)
+- Python 3.12 (the version specified in the project notes)
 - NumPy
 - SciPy
 - pandas
 - Matplotlib
 
-Install the listed Python packages with:
+Install the dependencies from the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Running the experiments
+## Running version-2 experiments
 
-Run commands from the directory containing the relevant Python script. For version 2, the project notes describe a resumable workflow using `relay_v2.py`:
+Run the commands below from the `code` directory.
+
+1. Run or resume the tuning stage. Repeat the command as needed; each invocation processes pending jobs up to the time budget (here, 270 seconds).
 
 ```bash
 python relay_v2.py tune 270
 ```
 
-The main experiment is run using the project's documented `dstar.txt` setting and the `main` mode. Consult the comments and argument handling in the committed script before running it; the experiment may take substantial time and should not be started until the complete input files and dependencies are available.
+2. Check the selected `d_init` value and ensure that `results_v2/dstar.txt` contains the intended value. The repository currently contains `10`. Do not change it unless the tuning procedure and manuscript justify the change.
+
+3. Run or resume the main experiments:
+
+```bash
+python relay_v2.py main 270
+```
+
+Repeat the main command until the runner reports that all jobs have been completed. The raw main-stage runs are stored in `results_v2/main_runs.jsonl`.
+
+4. Generate summary tables, statistical comparisons, and the convergence and box plots from the completed main-stage run file:
+
+```bash
+python report_v2.py
+```
+
+The reporting script reads `results_v2/main_runs.jsonl` and writes derived outputs to `results_v2/`. Run it only after the main-stage data are complete.
+
+**Windows note:** If using Command Prompt, change to the repository's `code` directory first with `cd code`. The relative paths in the scripts are resolved from the script locations.
 
 ## Results and reproducibility
 
-- `results/` is reserved for version-1 tables and logs.
-- `results_v2/` is reserved for version-2 raw runs, summary files, diagnostics, and figures.
-- `figures/` is reserved for figures from the initial study.
-- `results_v2/figs/` is reserved for figures from the revised study.
+- `results/` contains outputs associated with the initial experiments.
+- `results_v2/` contains version-2 raw run records, the selected-parameter file, summary CSV files, statistical-test outputs, diagnostics, and figures.
+- `figures/` contains figures associated with the initial study.
+- `results_v2/figs/` contains figures associated with the revised study.
 
-For a reproducible comparison, retain the raw run files, scenario definitions, parameter settings, random seeds, and exact source-code version used to generate each table and figure. Any differences between the manuscript and the committed results should be resolved before submission.
+For reproducibility, retain the raw run files, scenario definitions, parameter settings, random seeds, dependency versions, and exact source-code revision used to generate each reported table and figure. Before publication, cross-check every manuscript table and figure against the corresponding repository output.
+
+## Scope and implementation notes
+
+The Python implementation should be treated as the implementation provided in this repository. Do not assume that its random-number streams exactly reproduce MATLAB results or that independently implemented algorithms are bit-for-bit identical to other software packages. Any implementation-specific differences and limitations should be described accurately in the manuscript.
+
+## Code availability
+
+The source code and experimental materials for this study are publicly available at:
+
+https://github.com/20amin24/ND-WCA-Multi-Relay-Placement
 
 ## Citation
 
-If this repository is used in academic work, cite the associated manuscript after its bibliographic details and publication status have been finalized. Do not cite an unpublished or unverified journal reference as a published article.
+If you use this repository, cite the associated manuscript only after its bibliographic details and publication status have been finalized. Do not describe an unpublished manuscript as a published article.
 
 ## Contact
 
-For questions about the code or experimental package, please open a GitHub issue in this repository.
+For questions about the code or experimental materials, please open an issue in this GitHub repository.
